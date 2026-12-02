@@ -1,5 +1,5 @@
 
-name: Build Windows Installer (.exe)
+name: Build StoryToon 3D Windows Installer
 
 on:
   workflow_dispatch:
@@ -19,6 +19,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: npm
 
       - name: Install web dependencies
         run: npm install --legacy-peer-deps
@@ -26,24 +27,31 @@ jobs:
       - name: Build 3D web application
         run: npm run build
 
-      - name: Copy built web app into desktop/web-dist
+      - name: Verify web build
         shell: pwsh
         run: |
           if (!(Test-Path "dist")) {
             throw "Build failed: dist folder was not found."
           }
 
-          Remove-Item -Recurse -Force -ErrorAction SilentlyContinue "desktop/web-dist"
+      - name: Copy web app into desktop folder
+        shell: pwsh
+        run: |
+          if (Test-Path "desktop/web-dist") {
+            Remove-Item "desktop/web-dist" -Recurse -Force
+          }
 
           New-Item -ItemType Directory -Force -Path "desktop/web-dist"
 
           Copy-Item -Path "dist/*" -Destination "desktop/web-dist" -Recurse -Force
 
-      - name: Install desktop dependencies and build Windows EXE
+      - name: Install desktop dependencies
         working-directory: desktop
-        run: |
-          npm install --legacy-peer-deps
-          npm run dist:win
+        run: npm install --legacy-peer-deps
+
+      - name: Build Windows NSIS Installer
+        working-directory: desktop
+        run: npm run dist:win
 
       - name: Verify Windows installer
         shell: pwsh
@@ -55,7 +63,9 @@ jobs:
           }
 
           Write-Host "Windows installer successfully generated:"
-          $installer | ForEach-Object { Write-Host $_.FullName }
+          $installer | ForEach-Object {
+            Write-Host $_.FullName
+          }
 
       - name: Upload Windows EXE Installer
         uses: actions/upload-artifact@v4
