@@ -1,3 +1,4 @@
+
 name: Build Windows Installer (.exe)
 
 on:
@@ -19,25 +20,47 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install web dependencies & build 3D app
+      - name: Install web dependencies
         run: npm install --legacy-peer-deps
-          npm install
-          npm run build
+
+      - name: Build 3D web application
+        run: npm run build
 
       - name: Copy built web app into desktop/web-dist
         shell: pwsh
         run: |
-          Remove-Item -Recurse -Force -ErrorAction SilentlyContinue desktop/web-dist
-          Copy-Item -Recurse -Force dist desktop/web-dist
+          if (!(Test-Path "dist")) {
+            throw "Build failed: dist folder was not found."
+          }
 
-      - name: Build Windows NSIS Installer (.exe)
+          Remove-Item -Recurse -Force -ErrorAction SilentlyContinue "desktop/web-dist"
+
+          New-Item -ItemType Directory -Force -Path "desktop/web-dist"
+
+          Copy-Item -Path "dist/*" -Destination "desktop/web-dist" -Recurse -Force
+
+      - name: Install desktop dependencies and build Windows EXE
         working-directory: desktop
-        run: npm install --legacy-peer-deps
-          npm install
+        run: |
+          npm install --legacy-peer-deps
           npm run dist:win
 
-      - name: Upload Windows .exe Installer Artifact
+      - name: Verify Windows installer
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem "desktop/release" -Filter "*.exe" -ErrorAction SilentlyContinue
+
+          if (!$installer) {
+            throw "Windows EXE installer was not generated."
+          }
+
+          Write-Host "Windows installer successfully generated:"
+          $installer | ForEach-Object { Write-Host $_.FullName }
+
+      - name: Upload Windows EXE Installer
         uses: actions/upload-artifact@v4
         with:
-          name: 3D-Cartoon-Voice-Animator-Windows-Installer
+          name: StoryToon-3D-Windows-Installer
           path: desktop/release/*.exe
+          if-no-files-found: error
+          retention-days: 7
