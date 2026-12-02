@@ -1,0 +1,6 @@
+{
+  "name": "3D Cartoon Voice Animator",
+  "description": "Upload voice audio (MP3 or WAV) to automatically create animated 3D cartoon storytelling videos with cute characters and colorful environments.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

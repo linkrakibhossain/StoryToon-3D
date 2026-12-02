@@ -1,0 +1,44 @@
+{
+  "name": "cartoon-voice-animator-desktop",
+  "version": "1.0.0",
+  "description": "Windows Desktop wrapper for 3D Cartoon Voice Animator",
+  "main": "main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.cartoonanimator.windows",
+    "productName": "3D Cartoon Voice Animator",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "web-dist/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "../public/pwa-512x512.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "3D Cartoon Voice Animator"
+    }
+  }
+}

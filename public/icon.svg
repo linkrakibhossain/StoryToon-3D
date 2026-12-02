@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#171E2E" />
+      <stop offset="100%" stop-color="#0B0E14" />
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)" />
+  <circle cx="256" cy="256" r="196" fill="none" stroke="url(#ringGrad)" stroke-width="18" opacity="0.92" />
+
+  <!-- Cute Cartoon Tiger Emblem -->
+  <!-- Ears -->
+  <circle cx="152" cy="166" r="46" fill="#F28C28" />
+  <circle cx="152" cy="166" r="24" fill="#FFF3DF" />
+  <circle cx="360" cy="166" r="46" fill="#F28C28" />
+  <circle cx="360" cy="166" r="24" fill="#FFF3DF" />
+
+  <!-- Head -->
+  <ellipse cx="256" cy="270" rx="134" ry="118" fill="#F28C28" />
+  <!-- Cheek tufts -->
+  <ellipse cx="146" cy="295" rx="34" ry="26" fill="#FFF3DF" />
+  <ellipse cx="366" cy="295" rx="34" ry="26" fill="#FFF3DF" />
+
+  <!-- Stripes -->
+  <path d="M256 154 L244 196 L268 196 Z" fill="#2B1D14" />
+  <path d="M214 166 L224 202 L202 200 Z" fill="#2B1D14" />
+  <path d="M298 166 L288 202 L310 200 Z" fill="#2B1D14" />
+  <path d="M132 246 L168 254 L136 268 Z" fill="#2B1D14" />
+  <path d="M380 246 L344 254 L376 268 Z" fill="#2B1D14" />
+
+  <!-- Muzzle -->
+  <ellipse cx="256" cy="306" rx="64" ry="48" fill="#FFF3DF" />
+  <!-- Eyes -->
+  <circle cx="204" cy="254" r="22" fill="#FFFFFF" />
+  <circle cx="207" cy="254" r="12" fill="#1E1B18" />
+  <circle cx="212" cy="249" r="4.5" fill="#FFFFFF" />
+
+  <circle cx="308" cy="254" r="22" fill="#FFFFFF" />
+  <circle cx="305" cy="254" r="12" fill="#1E1B18" />
+  <circle cx="310" cy="249" r="4.5" fill="#FFFFFF" />
+
+  <!-- Nose & Smile -->
+  <path d="M238 288 Q256 278 274 288 L256 308 Z" fill="#F472B6" />
+  <path d="M232 322 Q256 340 280 322" fill="none" stroke="#2B1D14" stroke-width="7" stroke-linecap="round" />
+
+  <!-- Cinema Play Accent Badge (bottom-right inside safe area) -->
+  <circle cx="372" cy="372" r="52" fill="#F59E0B" stroke="#0B0E14" stroke-width="10" />
+  <polygon points="358,348 398,372 358,396" fill="#0B0E14" />
+</svg>

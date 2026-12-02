@@ -1,0 +1,43 @@
+name: Build Windows Installer (.exe)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install web dependencies & build 3D app
+        run: |
+          npm install
+          npm run build
+
+      - name: Copy built web app into desktop/web-dist
+        shell: pwsh
+        run: |
+          Remove-Item -Recurse -Force -ErrorAction SilentlyContinue desktop/web-dist
+          Copy-Item -Recurse -Force dist desktop/web-dist
+
+      - name: Build Windows NSIS Installer (.exe)
+        working-directory: desktop
+        run: |
+          npm install
+          npm run dist:win
+
+      - name: Upload Windows .exe Installer Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: 3D-Cartoon-Voice-Animator-Windows-Installer
+          path: desktop/release/*.exe
